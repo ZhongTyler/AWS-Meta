@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {checkLayout,checkCurrentModule} from './check-framework.mjs';
+const source=path.resolve(import.meta.dirname,'..');
+function fixture(t){const root=fs.mkdtempSync(path.join(os.tmpdir(),'meta-framework-'));for(const name of ['workspace','why','ai-bootstrap','README.md','README.en.md','docs','module.json'])fs.cpSync(path.join(source,name),path.join(root,name),{recursive:true});t.after(()=>{assert.equal(path.dirname(root),os.tmpdir());assert.ok(path.basename(root).startsWith('meta-framework-'));fs.rmSync(root,{recursive:true,force:true});});return root;}
+test('current source layout preserves user routes, contracts and old anchors',()=>assert.deepEqual(checkLayout(source).errors,[]));
+test('missing actual contract or old alias cannot pass',t=>{const root=fixture(t),file=path.join(root,'workspace/WORKFLOW_CONTRACT.md');fs.unlinkSync(file);assert.ok(checkLayout(root).errors.some(x=>x.includes('Missing current entry')));fs.copyFileSync(path.join(source,'workspace/WORKFLOW_CONTRACT.md'),file);const manual=path.join(root,'workspace/COMMAND_MANUAL.md');fs.writeFileSync(manual,fs.readFileSync(manual,'utf8').replace('## 停止与决策边界','## changed old anchor'));assert.ok(checkLayout(root).errors.some(x=>x.includes('Missing old Manual anchor')));});
+test('code examples are not links while actual prose broken output links still fail',t=>{const root=fixture(t),file=path.join(root,'workspace/README.md');fs.appendFileSync(file,'\n`[sample](missing-example.md)`\n```md\n[example](also-missing.md)\n```\n');assert.deepEqual(checkLayout(root).errors,[]);fs.appendFileSync(file,'\n[actual missing entry](missing-current.md)\n');assert.ok(checkLayout(root).errors.some(x=>x.includes('missing-current.md')));});
+test('wrong or unavailable current module identity does not fall back to legacy files',t=>{const root=fixture(t);fs.unlinkSync(path.join(root,'module.json'));assert.ok(checkCurrentModule(root).errors.length);fs.writeFileSync(path.join(root,'module.json'),JSON.stringify({id:'wrong',repository:'https://github.com/ZhongTyler/AWS-Meta.git'}));assert.ok(checkCurrentModule(root).errors.some(x=>x.includes('Wrong independent')));fs.writeFileSync(path.join(root,'module.json'),JSON.stringify({id:'meta',version:'synthetic-fixture',repository:'https://github.com/ZhongTyler/AWS-Meta.git'}));assert.deepEqual(checkCurrentModule(root).errors,[]);});

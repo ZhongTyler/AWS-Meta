@@ -1,6 +1,6 @@
 # 按任务定位
 
-已加载的根内核不重复读取。实现/维护读目标文件、项目领域合同及受影响的测试；收尾/风险读 COMMAND_MANUAL.md。继续任务先读该项目恢复入口和当前文件/Git，不默认遍历全工作区。
+已加载的根内核不重复读取。实现/维护读目标文件、项目领域合同及受影响的测试；用户指令读 COMMAND_MANUAL.md；收尾/风险读 WORKFLOW_CONTRACT.md。继续任务先读该项目恢复入口和当前文件/Git，不默认遍历全工作区。
 
 业务模块位于 modules/brainstorm、modules/fromdemotospec、modules/knowledge；只有安装记录中存在且目录可达时才使用对应 README。缺少模块或工具明确说明，不能把准备请求称为实际执行。
 

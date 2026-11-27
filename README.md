@@ -49,14 +49,25 @@ flowchart LR
 虚线表示可选协作。具体用途与接口见 module.json 和协作说明。 / Dashed edges indicate optional cooperation. See module.json and the cooperation guide.
 <!-- module-panorama:end -->
 
-本仓维护一套完整的通用协作框架，以及帮助 Agent 在不同环境搭建和维护它的说明。完整提供能力，按任务读取和执行，不提供 A–E 或基础/高级功能组合。
+本仓提供完整通用协作框架，按任务读取，不需要 AWS 或其他业务模块。新工作区从 [workspace 完整模板](workspace/README.md) 开始；已有工作区先审阅等价能力与冲突，Meta 可作为局部补充。具体操作见[独立搭建与 AWS 接入](ai-bootstrap/02-build-order.md)。
 
-使用者可以从本仓搭建完整协作框架，也可通过 [AgentWorkSpace](https://github.com/ZhongTyler/AgentWorkSpace) 选择与其他模块配合。搭建规则见 [ai-bootstrap](ai-bootstrap/BOOTSTRAP.md)，运行模板见 [workspace](workspace/README.md)，原理见 [why](why/doc-ecosystem.md)。
+## 从提出任务到下次复用
 
-根内核负责目标、授权、owner、事实、验证和交付；项目合同负责领域；Skill 提供任务方法。框架存在不代表每轮都执行所有检查，也不授权自动画像、记忆写入、外发或发布。
+| 当前要做什么 | 读取入口 | 做到什么程度 |
+|---|---|---|
+| 提出、继续或暂停任务 | [指令手册](workspace/COMMAND_MANUAL.md) | 按用户目的定位；暂停只保全与交接，明确继续后核对事实再恢复 |
+| 实施、验证和交付 | [工作流合同](workspace/WORKFLOW_CONTRACT.md) | 按实际风险处理范围、投入、停止、Git 与恢复；沿原授权完成 |
+| 从结果中提炼可复用内容 | [Review 操作](workspace/reviews/README.md) | 分开事实、解释和候选；交实际 owner，选择采用、有限试用、补证、修订、拒绝或撤回 |
+| 留下以后可用的结论 | [记忆模板](workspace/memory.md)与[支持与学习](workspace/collaboration/support-and-learning.md) | 项目事实留项目，方法回方法源；获授权的适用结论才进入记忆，允许 no_change |
+| 下次恢复并回看效果 | [定位入口](workspace/AI_INDEX.md) | 核当前文件、版本、决定与停点；真正再次使用时回看，未知保持未知 |
+| 理解机制与取舍 | [文档分工](why/doc-ecosystem.md)及 [why](why/) | 16 篇说明原因、取舍、例子与实际入口 |
 
-维护采用当前仓 AGENTS 与用户授权；教学正文不是维护权限源。源内容在本仓维护，AWS 引用本仓发布版本；旧 released 是升级迁移基线，不是新版维护目标。发布机制见[公开发布仓说明](https://github.com/ZhongTyler/AgentWorkSpace#维护与发布)。历史 Git 保存旧教学版，不继续旧组合运行入口。
+复制 `workspace/` 到已审阅的新空目录即可独立搭建；确认目标路径和文件清单后操作，并实际验证宿主会加载 `AGENTS.md`。已有文件先保全和审阅，不用整套模板覆盖。独立搭建不会自动创建 AWS 安装记录；相关模块可从各独立仓使用，也可通过 `.module` 获取后审阅业务接线。
 
-回流需有可迁移问题、具体依据、消费者和适用边界。技术通过、真实任务效果、用户接受分开；不携带私人工作区的真实内容和决定。
+AWS 管理的 full 模式把 `workspace/` 安装到新根；compatible 模式把它放在 `modules/meta`，宿主根规则保持权威。`why/`、搭建说明和检查器保留在本独立仓，不假设它们复制到目标根。框架提供工作方法与模板，实际规则发现、工具调用和人工接受分别验证。
 
-已有工作区可使用公开仓的[兼容模式](https://github.com/ZhongTyler/AgentWorkSpace/blob/main/docs/compatible-workspace.md)：先审计当前需要与替代能力，仅安装所选内容。现有宿主已具备所选包的协作依赖时，无需安装 meta；选择 meta 时仍提供完整版，放在 modules/meta 作为局部补充，不覆盖宿主根规则。
+2.1.0 新增独立工作流合同、可执行 Review/记忆路由与 16 篇机制说明，保留旧手册五个章节入口。[本版更新、验证与恢复](docs/releases/2.1.0.md)。记忆与画像模板保持空白，写入和发布各沿对应授权。
+
+## 维护与验证
+
+本独立仓维护唯一公开 Meta 内容，AWS 固定所选版本；历史 `_release.json` 保留 1.x 来源，不代表当前模块版本。模块完整性用上方 `verify`；可选 Node.js 检查为 `node tests/check-framework.mjs --root . --scope CurrentModule --public-root .`，回归为 `node --test tests/framework.test.mjs`。它们检查文档布局、链接与合同入口，不证明自动执行或长期效果。Node.js 只用于这项可选检查。

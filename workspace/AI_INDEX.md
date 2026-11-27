@@ -1,12 +1,12 @@
 # 按任务定位
 
-已加载的根内核不重复读取。实现/维护读目标文件、项目领域合同及受影响的测试；收尾/风险读 COMMAND_MANUAL.md。继续任务先读该项目恢复入口和当前文件/Git，不默认遍历全工作区。
+已加载的根内核不重复读取。实现/维护读目标文件、项目领域合同及受影响的测试；用户指令读 COMMAND_MANUAL.md；收尾/风险读 WORKFLOW_CONTRACT.md。继续任务先读该项目恢复入口和当前文件/Git，不默认遍历全工作区。
 
 业务模块位于 modules/brainstorm、modules/fromdemotospec、modules/knowledge；只有安装记录中存在且目录可达时才使用对应 README。缺少模块或工具明确说明，不能把准备请求称为实际执行。
 
 兼容模式中，这些模块路径以宿主工作区根为准，不相对本 meta 目录拼接。先读宿主根的 agent-workspace-compatibility.md；既有宿主导航与规则优先，复用模块按该入口中的真实路径定位。
 
-通用方法见 .agents/skills 的名称与触发描述，按缺口加载正文；assisted 仅显式请求时加载。跨任务支持与学习见 collaboration/support-and-learning.md。
+通用方法见 .agents/skills 的名称与触发描述，按缺口加载正文；assisted 仅显式请求时加载。跨任务支持见 collaboration/support-and-learning.md；候选判断、有限试用、采用/撤回与记忆权限见[Review操作](reviews/README.md)。
 
 机制理解有缺口时，按需选择 `dual-layer-explainer`；可操作解释不限机械结构，仍保留文字/简图和未配置工具时的回退。
 

@@ -9,4 +9,4 @@
 5. 验证受影响行为，检查实际退出码；失败只阻断依赖动作。未执行、失败和部分覆盖不能报通过，保留必要失败和恢复证据。
 6. 完成必要实现、引用更新、验证和授权范围内提交。只更新因本次改变而失真的权威入口；不机械更新所有状态、日志或记忆。纯问答不启动写入流程。
 
-风险、收尾和恢复见 COMMAND_MANUAL.md；材料定位见 AI_INDEX.md。项目只补领域合同，Skill 不扩张权限。模型名称不决定权限。assisted 仅在用户明确选择时读 collaboration/assisted.md。
+风险、收尾和恢复见 WORKFLOW_CONTRACT.md；用户指令见 COMMAND_MANUAL.md；材料定位见 AI_INDEX.md。项目只补领域合同，Skill 不扩张权限。模型名称不决定权限。assisted 仅在用户明确选择时读 collaboration/assisted.md。

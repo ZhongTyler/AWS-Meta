@@ -46,4 +46,18 @@ flowchart LR
 虚线表示可选协作。具体用途与接口见 module.json 和协作说明。 / Dashed edges indicate optional cooperation. See module.json and the cooperation guide.
 <!-- module-panorama:end -->
 
-The [AWS overview](https://github.com/ZhongTyler/AgentWorkSpace) presents the full module network. This module retains original third-party notices and the reviewed 1.30.0 source record. Independent module versioning starts at 2.0.0.
+## Task delivery, review and later reuse
+
+This complete framework works without AWS or business modules. Start a new empty recipient with the reviewed [workspace template](workspace/README.md), or audit equivalent rules before adding it to an existing host. Follow the [standalone and AWS setup paths](ai-bootstrap/02-build-order.md); inspect target paths and conflicts before copying. Verify actual host loading of AGENTS.md. Standalone copying creates no AWS installation state.
+
+The [command guide](workspace/COMMAND_MANUAL.md) routes user requests; the [workflow contract](workspace/WORKFLOW_CONTRACT.md) owns completion, risk, spending, stops, Git delivery and recovery. An explicit pause stops the specified task, allowing preservation and handoff; explicit continuation restores it after checking facts and authority.
+
+[Review operations](workspace/reviews/README.md) distinguish observations, explanations and candidates, route changes to their real owner, and support adoption, bounded trials, more evidence, revision, rejection and retraction. Project facts remain in projects, methods return to their source, and authorized reusable conclusions may enter the empty [memory template](workspace/memory.md). no_change is valid. Later actual use provides a reason to revisit the result; unknown effects remain unknown. The sixteen [why articles](why/) explain mechanisms, tradeoffs and examples.
+
+AWS full mode installs workspace/ at the new host root; compatible mode installs it under modules/meta and preserves host authority. why/, setup guides and optional checkers remain in the source module, rather than being assumed present in the installed payload. Related modules are optional; fetching, integration and service activation are separate actions.
+
+Version 2.1.0 adds the workflow contract and actionable Review/memory routing while retaining the five old Manual heading anchors. See [release, validation and recovery](docs/releases/2.1.0.md). The private profile and memory remain empty templates. Publication and memory writes require their corresponding authorization.
+
+## Maintenance and optional checks
+
+This independent repository owns public Meta content; AWS pins a reviewed version. Historical _release.json records 1.x provenance, not the current module version. Use the module verify command above for file integrity. Optional Node.js checks: `node tests/check-framework.mjs --root . --scope CurrentModule --public-root .` and `node --test tests/framework.test.mjs`. They check document layout, links and contract routes, not automatic host execution, human acceptance or long-term effects. Node.js is needed only for these optional checks.
