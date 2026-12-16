@@ -6,7 +6,11 @@
 
 兼容模式中，这些模块路径以宿主工作区根为准，不相对本 meta 目录拼接。先读宿主根的 agent-workspace-compatibility.md；既有宿主导航与规则优先，复用模块按该入口中的真实路径定位。
 
-通用方法见 .agents/skills 的名称与触发描述，按缺口加载正文；assisted 仅显式请求时加载。跨任务支持见 collaboration/support-and-learning.md；候选判断、有限试用、采用/撤回与记忆权限见[Review操作](reviews/README.md)。
+长 README 先看适用范围、前置条件和目录，按问题读相关章节及其依赖。例如查启动命令时，同时核对环境要求和运行限制。上下文不足、章节冲突或任务要求全文审阅时读全相关原文。节选不能替代必读内容或全文验收。
+
+用户点名或项目规定必用的 Skill 按要求执行。可选方法先看 .agents/skills 的名称与触发描述，确有缺口才读正文，再按当前步骤选读参考材料。同一版本已经读过且上下文可用时复用。多个方法重叠时只补缺少的部分，保留各自必须满足的约束。assisted 仅显式请求时加载。
+
+跨任务支持见 collaboration/support-and-learning.md；候选判断、有限试用、采用/撤回与记忆权限见[Review操作](reviews/README.md)。
 
 机制理解有缺口时，按需选择 `dual-layer-explainer`；可操作解释不限机械结构，仍保留文字/简图和未配置工具时的回退。
 

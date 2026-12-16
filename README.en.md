@@ -1,5 +1,7 @@
 # Meta
 
+[2.2.0 · Release and recovery](docs/releases/2.2.0.md)
+
 [简体中文](README.md)
 
 Optional workspace governance and recoverable collaboration.
@@ -56,7 +58,6 @@ The [command guide](workspace/COMMAND_MANUAL.md) routes user requests; the [work
 
 AWS full mode installs workspace/ at the new host root; compatible mode installs it under modules/meta and preserves host authority. why/, setup guides and optional checkers remain in the source module, rather than being assumed present in the installed payload. Related modules are optional; fetching, integration and service activation are separate actions.
 
-Version 2.1.0 adds the workflow contract and actionable Review/memory routing while retaining the five old Manual heading anchors. See [release, validation and recovery](docs/releases/2.1.0.md). The private profile and memory remain empty templates. Publication and memory writes require their corresponding authorization.
 
 ## Maintenance and optional checks
 

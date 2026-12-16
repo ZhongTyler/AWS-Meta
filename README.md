@@ -1,5 +1,7 @@
 # meta-agent-collab · 完整 Agent 工作区框架
 
+[2.2.0 · 按需选读与风险判断](docs/releases/2.2.0.md)
+
 
 [English](README.en.md)
 
@@ -66,7 +68,6 @@ flowchart LR
 
 AWS 管理的 full 模式把 `workspace/` 安装到新根；compatible 模式把它放在 `modules/meta`，宿主根规则保持权威。`why/`、搭建说明和检查器保留在本独立仓，不假设它们复制到目标根。框架提供工作方法与模板，实际规则发现、工具调用和人工接受分别验证。
 
-2.1.0 新增独立工作流合同、可执行 Review/记忆路由与 16 篇机制说明，保留旧手册五个章节入口。[本版更新、验证与恢复](docs/releases/2.1.0.md)。记忆与画像模板保持空白，写入和发布各沿对应授权。
 
 ## 维护与验证
 
