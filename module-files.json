@@ -5,9 +5,9 @@
     ".module/module_docs.py": "b0d9cf2aaba187d14be679de61f16c3dfc9c8346ff4739d176fa58983ab7ae65",
     ".module/module_manager.py": "bfa0d8c7ea6efda126b7a8c656409875994b4bd1256e6d90f5d75652a9aca2b0",
     "AGENTS.md": "8fdd35f11a34cbbdda35dfab8cb42889ed39dd4f0c38e8796a0f2a20990fabab",
-    "LICENSE": "833d6fe27647cc75fef801dbe3a192ef4230447d878a69bfce70b80f7e9f518a",
-    "README.en.md": "39c45f3d2e10da666774e35028491e3656651a11e17bb95c5150c61e5a6e80dc",
-    "README.md": "e2d8332f74249cdd4ed8b2f766f02ada549c40b4ed73e8cbcc8c1dce57098b98",
+    "LICENSE": "29c36e08f52518c71aaf7d258c7223e173f9d3de02eda79bf22b0c0b6678ae36",
+    "README.en.md": "8ebcf5a71c3074837600db888f5ea11e29865c51f0d84fc62c64b5a12a758fa8",
+    "README.md": "f55ea0d4715fb53bcd525fcc11371f244c8814c77ae7bb699e06952f63aa421f",
     "_release.json": "415f6713f581e5c53089860d88c889ded5fb285468140624b45dae6064fcdc4e",
     "ai-bootstrap/01-questions-to-ask.md": "0809207f80e1ea7116ce8740065871b726ae4745889e006c0cbd84e3da8b5378",
     "ai-bootstrap/02-build-order.md": "43145a5d4c28097083ea2d14df6ed639d5c5c18acb201d4c48a84c61de17d789",
@@ -34,7 +34,7 @@
     "docs/module-cooperation.md": "38044cc1ad75daceac23997223d6791b0c262db57b9aeaf38110f8ebd6dccede",
     "docs/releases/2.1.0.md": "8cd705a5135d9f1bc32012127f9deb4fe270ecd40cf1eb0ee4de443be8b54808",
     "docs/releases/2.2.0.md": "22c986cf97ef8a19db1cfb5f8c3a3ca325570bb6d1daff591e791605bd509ca5",
-    "module.json": "a9689b59128682b30578d9f17c510ac2f40008bfb9c069ae70ce39c2f7f626d5",
+    "module.json": "3bdcd937eb5e448bbb31a676d8e4d39f0153d0564d7a3a1532ecff2deffb148e",
     "tests/check-framework.mjs": "e504fd5a546aa6462212907cdba581de5b112d5ee560caca8afacad96a9f157b",
     "tests/framework.test.mjs": "0f0737aa920c9b074130b2f9a0eec8e5f5714ad74ba6eb02c6318eb57a490d13",
     "why/belief-and-decision-rhythm.md": "f1ab22320c3d0c931da39048c35c1264d3115587ca982bd679cf0cb1ef5b69d7",
@@ -94,6 +94,7 @@
     "workspace/AI_SELF_CHECK.md": "fe8311763dc04b999236aedcbb97d6ddf4f13f938bfd7aa107fe2eded9d11440",
     "workspace/AI_SOFT_HINTS.md": "32d5f74da438f35042c7d5d2bfa844f189aaf6fd61760c24b00f51d9f0017a0b",
     "workspace/COMMAND_MANUAL.md": "5d01ea2a153fa032040a0673dc30b5d5c5e04ded9a48014285acb5b085bf45d2",
+    "workspace/LICENSE-MITNC.txt": "29c36e08f52518c71aaf7d258c7223e173f9d3de02eda79bf22b0c0b6678ae36",
     "workspace/NOW.md": "72d2526fb48b535577738a007db28d3e87b8ebb1edd9a26e08db581b5e38af48",
     "workspace/README.md": "6697ad01f075fe0446eb2c227d622bb24ab757c97de24a0e9808fcb29eb5ee86",
     "workspace/USER_PROFILE.md": "651d36b9b969ce124084d362d58a791e738a1fdef016bfa428d2344b8d8d3d76",
@@ -110,5 +111,5 @@
   },
   "id": "meta",
   "schema_version": 1,
-  "version": "2.2.0"
+  "version": "2.2.1"
 }
